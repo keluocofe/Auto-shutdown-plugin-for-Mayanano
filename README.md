@@ -139,7 +139,7 @@ MayeNano 按 `<插件目录名>.dll` 查找插件入口，目录叫 `mn.cc.arae.
 
 ### 1. 搜索动作用 `Cmd` 而不是 `Run`
 
-`searchItemAction` 的 `Run` 会按「可执行文件 + 参数」切分，payload 路径含空格（`D:\green apps\...`）时会被截断成 `Code: 2 文件未找到`。改用 `Cmd`，把完整命令行交给宿主执行，并在末尾追加 ` & exit`，避免宿主用 `cmd /k` 留下一个黑窗口。
+`searchItemAction` 的 `Run` 会按「可执行文件 + 参数」切分，payload 路径含空格（如 `D:\My Apps\MayeNano`）时会被截断成 `Code: 2 文件未找到`。改用 `Cmd`，把完整命令行交给宿主执行，并在末尾追加 ` & exit`，避免宿主用 `cmd /k` 留下一个黑窗口。
 
 ### 2. 定时交给计划任务，而不是进程内计时
 

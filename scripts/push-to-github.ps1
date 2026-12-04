@@ -16,7 +16,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Repo   = 'https://github.com/keluocofe/Auto-shutdown-plugin-for-Mayanano.git',
+    [string]$Repo   = '',
     [string]$Token  = $env:GITHUB_TOKEN,
     [string]$Proxy  = '',
     [string]$Branch = 'main',
@@ -49,6 +49,16 @@ if ($Token -notmatch '^(ghp_|github_pat_)') {
     Write-Host '    警告：令牌前缀不像 GitHub PAT，继续尝试。' -ForegroundColor Yellow
 }
 Write-Ok "仓库：$root"
+
+# 未指定 -Repo 时沿用现有 origin，避免脚本里写死某个账号
+if ([string]::IsNullOrWhiteSpace($Repo)) {
+    $Repo = (& git -C $root remote get-url origin 2>$null)
+    if ([string]::IsNullOrWhiteSpace($Repo)) {
+        Fail '未指定 -Repo，且当前仓库没有 origin。用法：-Repo https://github.com/<用户>/<仓库>.git'
+    }
+    $Repo = $Repo.Trim()
+    Write-Ok "沿用 origin：$Repo"
+}
 
 # ---------- 1. 代理 ----------
 function Get-SystemProxy {
