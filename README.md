@@ -1,6 +1,6 @@
 # MayeNano Blackout Timer
 
-[MayeNano](https://github.com/25H/MayeNano) 的「黑屏 + 定时电源」插件：搜索框里敲一句 `st hibernate 23:00 daily`，到点由 **Windows 计划任务** 执行休眠/睡眠/关机，关掉软件也照样生效。
+一个电脑自动关机 / 休眠 / 睡眠插件：既能接入 [MayeNano](https://github.com/25H/MayeNano) 的搜索栏调用，也能脱离宿主独立运行。搜索框里敲一句 `st hibernate 23:00 daily`，到点由 **Windows 计划任务** 执行休眠/睡眠/关机，关掉软件也照样生效。
 
 > ⚠️ **本插件是 MayeNano 的扩展，必须配合 MayeNano 宿主使用。** 请先安装并运行 [MayeNano](https://github.com/25H/MayeNano)，再按下文安装本插件。
 
