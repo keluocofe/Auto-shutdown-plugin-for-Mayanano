@@ -136,6 +136,7 @@ Write-Ok '分支已推送'
 
 Write-Step '推送标签'
 $tagPush = @($gitArgs) + @('push', 'origin', '--tags')
+if ($Force) { $tagPush += '--force' }
 & git @tagPush
 if ($LASTEXITCODE -ne 0) { Write-Host '    标签推送失败（可能已存在），继续。' -ForegroundColor Yellow }
 else { Write-Ok '标签已推送' }
