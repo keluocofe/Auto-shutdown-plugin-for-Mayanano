@@ -114,7 +114,14 @@ $pushArgs = @($gitArgs)
 $pushArgs += @('push', 'origin', "refs/heads/${Branch}:refs/heads/${Branch}")
 if ($Force) { $pushArgs += '--force' }
 & git @pushArgs
-if ($LASTEXITCODE -ne 0) { Fail '推送分支失败（检查令牌权限是否含 Contents: write）' }
+if ($LASTEXITCODE -ne 0) {
+    Write-Host ''
+    Write-Host '推送被拒绝。常见原因：' -ForegroundColor Yellow
+    Write-Host '  · fine-grained 令牌的 Contents 权限是 Read（需改为 Read and write）'
+    Write-Host '  · fine-grained 令牌的 Repository access 未包含该仓库'
+    Write-Host '  · classic 令牌未勾选 repo'
+    Fail '推送分支失败'
+}
 Write-Ok '分支已推送'
 
 Write-Step '推送标签'
