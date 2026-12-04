@@ -1,0 +1,20 @@
+{
+  "id": "mn.cc.arae.BlackoutTimer",
+  "name": "黑屏与定时电源",
+  "description": "命令：st sleep/shutdown/hibernate HH:MM [daily]、st cancel、st repair、st settings；定时由 Windows 计划任务执行，关闭宿主也生效；点击或 Esc 解除黑屏",
+  "version": "1.0.0.1",
+  "author": "WorkBuddy",
+  "sdkVersion": 2,
+  "minMayeNanoVersion": "6.0.0.260417",
+  "payloadVersion": "1.0.0.1",
+  "config": {
+    "schema": 2,
+    "storage": [
+      "host-key-value",
+      "local-json"
+    ],
+    "path": "%LOCALAPPDATA%\\MayeNano\\Plugins\\mn.cc.arae.BlackoutTimer\\settings.v2.json"
+  },
+  "entry": "mn.cc.arae.BlackoutTimer.dll",
+  "payload": "payload\\BlackoutTimer.exe"
+}

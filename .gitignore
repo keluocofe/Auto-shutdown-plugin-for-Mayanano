@@ -1,0 +1,25 @@
+# 构建产物
+dist/
+**/bin/
+**/obj/
+*.zip
+*.pdb
+
+# 编辑器 / IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# 本地工具链与依赖
+_tools/
+_tools_mingw/
+dependencies/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 中间产物
+build/
