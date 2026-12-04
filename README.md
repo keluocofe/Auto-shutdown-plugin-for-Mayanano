@@ -2,7 +2,7 @@
 
 一个电脑自动关机 / 休眠 / 睡眠插件：既能接入 [MayeNano](https://github.com/25H/MayeNano) 的搜索栏调用，也能脱离宿主独立运行。搜索框里敲一句 `st hibernate 23:00 daily`，到点由 **Windows 计划任务** 执行休眠/睡眠/关机，关掉软件也照样生效。
 
-> ⚠️ **本插件是 MayeNano 的扩展，必须配合 MayeNano 宿主使用。** 请先安装并运行 [MayeNano](https://github.com/25H/MayeNano)，再按下文安装本插件。
+> **两种用法**：接入 MayeNano 搜索栏（需要宿主，见下方安装）；或者直接运行 `payload\BlackoutTimer.exe`，不装宿主也能用（见[独立运行](#独立运行不装宿主)）。
 
 - 一键全屏黑屏（点击任意位置或 `Esc` 退出）
 - 定时睡眠 / 休眠 / 关机，支持每天重复
@@ -45,6 +45,22 @@
 3. 重启 MayeNano → **设置 → 插件** → 启用「黑屏与定时电源」。
 
 > 从源码构建：克隆本仓库后运行 `pwsh -File scripts\build.ps1`，产物在 `dist\mn.cc.arae.BlackoutTimer\`，把整个文件夹复制到 `<MayeNano>\plugin\` 即可。构建环境需 Windows 10/11 x64、.NET 8 SDK、MinGW-w64（或 VS 2022 + C++ 桌面开发）。
+
+### 独立运行（不装宿主）
+
+从 Release 包解压出 `payload\` 文件夹，直接调用里面的 `BlackoutTimer.exe` 即可，不需要安装 MayeNano：
+
+```bat
+BlackoutTimer.exe --blackout                          立即全屏黑屏
+BlackoutTimer.exe --schedule sleep 22:30              今晚 22:30 睡眠
+BlackoutTimer.exe --schedule hibernate 23:00 --daily  每天 23:00 休眠
+BlackoutTimer.exe --schedule shutdown 23:00 --daily   每天 23:00 关机
+BlackoutTimer.exe --cancel                            取消定时
+BlackoutTimer.exe --reconcile --show                  校对计划任务并显示窗口
+BlackoutTimer.exe --settings                          打开设置窗口
+```
+
+`payload\` 里的 DLL 不能删，exe 依赖它们。想开机就能用，可以给 exe 建个快捷方式放在桌面或开始菜单；定时任务由 Windows 计划任务托管，设好之后关掉窗口也照常触发。
 
 ---
 
